@@ -9,18 +9,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #6b4423;
-            --primary-dark: #4a2e16;
-            --primary-light: #f5ebe0;
-            --accent: #b45309;
-            --accent-light: #fef3c7;
-            --success: #3f6212;
-            --success-dark: #2c470b;
-            --glass-bg: rgba(253, 250, 245, 0.92);
-            --glass-border: rgba(255, 252, 247, 0.85);
-            --text-main: #2d1e12;
-            --text-muted: #6e5846;
-            --border: rgba(168, 134, 98, 0.35);
+            --primary: #818cf8;
+            --primary-strong: #6366f1;
+            --primary-light: rgba(129, 140, 248, 0.16);
+            --accent: #fbbf24;
+            --success: #34d399;
+            --success-strong: #10b981;
+            --glass-bg: rgba(23, 32, 51, 0.76);
+            --glass-hover: rgba(30, 41, 66, 0.88);
+            --glass-border: rgba(148, 163, 184, 0.18);
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: rgba(148, 163, 184, 0.24);
         }
 
         * {
@@ -35,30 +35,26 @@
             color: var(--text-main);
             padding: 28px 20px 60px;
             line-height: 1.6;
-            /* 溫潤木質調桌面背景（多層木紋紋理 + 暖光暈） */
-            background-color: #c9ab84;
+            /* 極簡靜謐星空背景：深邃夜空漸層 + 稀疏微細星點 */
+            background-color: #0b1120;
             background-image:
-                radial-gradient(ellipse at 25% 15%, rgba(255, 248, 235, 0.5) 0%, transparent 55%),
-                radial-gradient(ellipse at 85% 85%, rgba(74, 46, 22, 0.28) 0%, transparent 60%),
-                repeating-linear-gradient(
-                    90deg,
-                    rgba(92, 58, 33, 0.045) 0px,
-                    rgba(92, 58, 33, 0.045) 2px,
-                    transparent 2px,
-                    transparent 9px,
-                    rgba(68, 40, 19, 0.055) 9px,
-                    rgba(68, 40, 19, 0.055) 11px,
-                    transparent 11px,
-                    transparent 25px
-                ),
-                repeating-linear-gradient(
-                    88deg,
-                    rgba(255, 245, 230, 0.08) 0px,
-                    rgba(255, 245, 230, 0.08) 14px,
-                    rgba(110, 71, 38, 0.06) 14px,
-                    rgba(110, 71, 38, 0.06) 32px
-                ),
-                linear-gradient(135deg, #dcc29f 0%, #c6a277 50%, #b0885c 100%);
+                radial-gradient(circle at 82% 12%, rgba(99, 102, 241, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 18% 82%, rgba(56, 189, 248, 0.09) 0%, transparent 45%),
+                radial-gradient(1.5px 1.5px at 45px 65px, rgba(255, 255, 255, 0.65), transparent),
+                radial-gradient(1px 1px at 170px 140px, rgba(226, 232, 240, 0.45), transparent),
+                radial-gradient(1.5px 1.5px at 260px 40px, rgba(253, 230, 138, 0.55), transparent),
+                radial-gradient(1px 1px at 90px 230px, rgba(255, 255, 255, 0.35), transparent),
+                radial-gradient(1px 1px at 310px 210px, rgba(199, 210, 254, 0.45), transparent),
+                linear-gradient(165deg, #090d16 0%, #0f172a 52%, #161e35 100%);
+            background-size:
+                100% 100%,
+                100% 100%,
+                340px 280px,
+                290px 250px,
+                410px 330px,
+                260px 310px,
+                370px 290px,
+                100% 100%;
             background-attachment: fixed;
             position: relative;
             overflow-x: hidden;
@@ -79,24 +75,24 @@
             margin-bottom: 24px;
             padding: 26px 28px;
             background: var(--glass-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border: 1px solid var(--glass-border);
             border-radius: 20px;
-            box-shadow: 0 12px 28px -8px rgba(58, 35, 16, 0.18);
+            box-shadow: 0 14px 32px -10px rgba(2, 6, 23, 0.55);
             position: relative;
             overflow: hidden;
         }
 
-        /* 頁首頂部木質大地漸層飾條 */
+        /* 頁首頂部極細星光飾條 */
         header::before {
             content: "";
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, #92400e, #d97706, #4d7c0f);
+            height: 3px;
+            background: linear-gradient(90deg, rgba(129, 140, 248, 0.2), #818cf8, #fde68a, rgba(52, 211, 153, 0.3));
         }
 
         .header-text {
@@ -109,7 +105,7 @@
             font-family: "Noto Serif TC", serif;
             font-size: 1.78rem;
             font-weight: 700;
-            background: linear-gradient(135deg, #3e2211 0%, #78350f 100%);
+            background: linear-gradient(135deg, #ffffff 0%, #c7d2fe 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             letter-spacing: 0.5px;
@@ -148,34 +144,34 @@
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, #7c4d2b 0%, #563218 100%);
-            color: #fffbf5;
-            box-shadow: 0 4px 12px rgba(86, 50, 24, 0.28);
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.32);
         }
 
         .btn-primary:hover {
-            box-shadow: 0 6px 16px rgba(86, 50, 24, 0.38);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
         }
 
         .btn-success {
-            background: linear-gradient(135deg, #4d7c0f 0%, #365314 100%);
-            color: #fffbf5;
-            box-shadow: 0 4px 12px rgba(54, 83, 20, 0.28);
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
         }
 
         .btn-success:hover {
-            box-shadow: 0 6px 16px rgba(54, 83, 20, 0.38);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
         }
 
         /* 查詢、排序與篩選面板 */
         .search-panel {
             background: var(--glass-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border: 1px solid var(--glass-border);
             padding: 20px 24px;
             border-radius: 20px;
-            box-shadow: 0 10px 24px -8px rgba(58, 35, 16, 0.14);
+            box-shadow: 0 12px 28px -10px rgba(2, 6, 23, 0.45);
             margin-bottom: 18px;
         }
 
@@ -195,19 +191,23 @@
         .search-input {
             width: 100%;
             padding: 11px 16px 11px 42px;
-            border: 1.5px solid var(--border);
-            background: rgba(255, 253, 249, 0.95);
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.72);
             color: var(--text-main);
             border-radius: 12px;
             font-size: 0.96rem;
             transition: all 0.2s;
         }
 
+        .search-input::placeholder {
+            color: #64748b;
+        }
+
         .search-input:focus {
             outline: none;
             border-color: var(--primary);
-            background: #fff;
-            box-shadow: 0 0 0 3px rgba(107, 68, 35, 0.14);
+            background: rgba(15, 23, 42, 0.92);
+            box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.18);
         }
 
         .search-icon {
@@ -221,10 +221,10 @@
 
         .sort-select {
             padding: 11px 14px;
-            border: 1.5px solid var(--border);
+            border: 1px solid var(--border);
             border-radius: 12px;
             font-size: 0.94rem;
-            background-color: rgba(255, 253, 249, 0.95);
+            background-color: rgba(15, 23, 42, 0.72);
             color: var(--text-main);
             cursor: pointer;
             min-width: 205px;
@@ -235,7 +235,13 @@
         .sort-select:focus {
             outline: none;
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(107, 68, 35, 0.14);
+            box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.18);
+        }
+
+        .sort-select option,
+        .form-control option {
+            background-color: #0f172a;
+            color: #f1f5f9;
         }
 
         /* 快速篩選標籤 */
@@ -256,25 +262,26 @@
         .tag-btn {
             padding: 6px 14px;
             border: 1px solid var(--border);
-            background: rgba(255, 252, 247, 0.85);
+            background: rgba(15, 23, 42, 0.55);
             border-radius: 999px;
             font-size: 0.85rem;
             cursor: pointer;
-            color: var(--text-main);
+            color: #cbd5e1;
             transition: all 0.2s;
         }
 
         .tag-btn:hover {
             background: var(--primary-light);
-            border-color: #a67c52;
+            border-color: rgba(129, 140, 248, 0.45);
+            color: #fff;
         }
 
         .tag-btn.active {
-            background: var(--primary);
-            color: #fffbf5;
+            background: var(--primary-strong);
+            color: #ffffff;
             border-color: var(--primary);
             font-weight: 600;
-            box-shadow: 0 2px 8px rgba(107, 68, 35, 0.25);
+            box-shadow: 0 2px 10px rgba(99, 102, 241, 0.35);
         }
 
         .result-bar {
@@ -282,25 +289,25 @@
             justify-content: space-between;
             align-items: center;
             font-size: 0.9rem;
-            color: #2d1e12;
+            color: var(--text-muted);
             margin-bottom: 14px;
             padding: 6px 14px;
-            background: rgba(253, 250, 245, 0.72);
+            background: rgba(23, 32, 51, 0.58);
             backdrop-filter: blur(8px);
             border-radius: 999px;
             border: 1px solid var(--glass-border);
             flex-wrap: wrap;
             gap: 8px;
-            font-weight: 600;
+            font-weight: 500;
         }
 
         .avg-pill {
             background: var(--primary-light);
             padding: 3px 12px;
             border-radius: 999px;
-            border: 1px solid rgba(168, 134, 98, 0.4);
-            color: var(--primary-dark);
-            font-weight: 700;
+            border: 1px solid rgba(129, 140, 248, 0.3);
+            color: #c7d2fe;
+            font-weight: 600;
         }
 
         /* 成員卡片網格 */
@@ -312,14 +319,14 @@
 
         .member-card {
             background: var(--glass-bg);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border-radius: 18px;
             padding: 20px;
-            box-shadow: 0 8px 20px -6px rgba(58, 35, 16, 0.14);
+            box-shadow: 0 10px 24px -8px rgba(2, 6, 23, 0.45);
             border: 1px solid var(--glass-border);
             cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -328,9 +335,9 @@
 
         .member-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 16px 30px -8px rgba(58, 35, 16, 0.24);
-            border-color: #b0885c;
-            background: rgba(255, 253, 249, 0.98);
+            box-shadow: 0 16px 32px -8px rgba(2, 6, 23, 0.65);
+            border-color: rgba(129, 140, 248, 0.5);
+            background: var(--glass-hover);
         }
 
         .rank-badge {
@@ -338,7 +345,7 @@
             top: 16px;
             right: 16px;
             font-size: 1.35rem;
-            filter: drop-shadow(0 2px 4px rgba(45, 30, 18, 0.18));
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
         }
 
         .card-top {
@@ -359,20 +366,20 @@
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            color: #fffbf5;
-            box-shadow: 0 3px 8px rgba(45, 30, 18, 0.16);
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(2, 6, 23, 0.4);
         }
 
-        /* 溫暖大地色系頭像漸層 */
-        .avatar-0 { background: linear-gradient(135deg, #8c5832, #5c371c); }
-        .avatar-1 { background: linear-gradient(135deg, #d97706, #9a3412); }
-        .avatar-2 { background: linear-gradient(135deg, #4d7c0f, #365314); }
-        .avatar-3 { background: linear-gradient(135deg, #a16207, #713f12); }
+        /* 夜空星辰配色頭像 */
+        .avatar-0 { background: linear-gradient(135deg, #6366f1, #3730a3); }
+        .avatar-1 { background: linear-gradient(135deg, #0ea5e9, #0369a1); }
+        .avatar-2 { background: linear-gradient(135deg, #10b981, #047857); }
+        .avatar-3 { background: linear-gradient(135deg, #8b5cf6, #5b21b6); }
 
         /* 前三名光環 */
-        .ring-gold { box-shadow: 0 0 0 3px #facc15, 0 4px 10px rgba(202, 138, 4, 0.4); }
-        .ring-silver { box-shadow: 0 0 0 3px #cbd5e1, 0 4px 10px rgba(100, 116, 139, 0.35); }
-        .ring-bronze { box-shadow: 0 0 0 3px #fb923c, 0 4px 10px rgba(194, 65, 12, 0.35); }
+        .ring-gold { box-shadow: 0 0 0 2.5px #fde047, 0 0 14px rgba(250, 204, 21, 0.45); }
+        .ring-silver { box-shadow: 0 0 0 2.5px #e2e8f0, 0 0 12px rgba(226, 232, 240, 0.35); }
+        .ring-bronze { box-shadow: 0 0 0 2.5px #fdba74, 0 0 12px rgba(251, 146, 60, 0.35); }
 
         .info h3 {
             font-size: 1.08rem;
@@ -388,9 +395,9 @@
             font-weight: 600;
         }
 
-        .badge-done { background: #dcfce7; color: #166534; }
-        .badge-good { background: #fef3c7; color: #92400e; }
-        .badge-behind { background: #f3e8d8; color: #6b4423; }
+        .badge-done { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.3); }
+        .badge-good { background: rgba(99, 102, 241, 0.22); color: #c7d2fe; border: 1px solid rgba(129, 140, 248, 0.3); }
+        .badge-behind { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.28); }
 
         .progress-section {
             margin-bottom: 12px;
@@ -404,10 +411,14 @@
             color: var(--text-muted);
         }
 
+        .progress-text strong {
+            color: #e2e8f0;
+        }
+
         .progress-bar {
             width: 100%;
-            height: 9px;
-            background: rgba(214, 195, 173, 0.6);
+            height: 8px;
+            background: rgba(15, 23, 42, 0.85);
             border-radius: 999px;
             overflow: hidden;
         }
@@ -421,9 +432,9 @@
         /* 卡片內最新心得引述 */
         .card-quote {
             font-size: 0.83rem;
-            color: #4a3728;
-            background: rgba(245, 235, 224, 0.7);
-            border-left: 3px solid #a67c52;
+            color: #cbd5e1;
+            background: rgba(15, 23, 42, 0.55);
+            border-left: 3px solid rgba(129, 140, 248, 0.6);
             padding: 7px 10px;
             border-radius: 0 8px 8px 0;
             margin-bottom: 12px;
@@ -436,7 +447,7 @@
         .card-footer {
             font-size: 0.8rem;
             color: var(--text-muted);
-            border-top: 1px solid rgba(168, 134, 98, 0.28);
+            border-top: 1px solid rgba(148, 163, 184, 0.15);
             padding-top: 10px;
             display: flex;
             justify-content: space-between;
@@ -448,9 +459,9 @@
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(36, 22, 11, 0.52);
-            backdrop-filter: blur(5px);
-            -webkit-backdrop-filter: blur(5px);
+            background: rgba(2, 6, 23, 0.72);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
             align-items: center;
             justify-content: center;
             padding: 20px;
@@ -462,16 +473,17 @@
         }
 
         .modal-box {
-            background: #fdfaf5;
+            background: #162033;
             width: 100%;
             max-width: 480px;
             max-height: 90vh;
             overflow-y: auto;
             border-radius: 20px;
             padding: 26px;
-            border: 1px solid #e6d5c1;
-            box-shadow: 0 25px 50px -12px rgba(36, 22, 11, 0.35);
+            border: 1px solid rgba(148, 163, 184, 0.24);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
             animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+            color: var(--text-main);
         }
 
         @keyframes popIn {
@@ -485,7 +497,7 @@
             align-items: center;
             margin-bottom: 18px;
             padding-bottom: 12px;
-            border-bottom: 1px solid #e6d5c1;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
         }
 
         .modal-header h2 {
@@ -493,7 +505,7 @@
         }
 
         .close-btn {
-            background: #f3e8d8;
+            background: rgba(148, 163, 184, 0.15);
             border: none;
             width: 32px;
             height: 32px;
@@ -504,12 +516,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: background 0.15s;
+            transition: background 0.15s, color 0.15s;
         }
 
         .close-btn:hover {
-            background: #e6d5c1;
-            color: var(--text-main);
+            background: rgba(148, 163, 184, 0.28);
+            color: #ffffff;
         }
 
         /* 表單樣式 */
@@ -522,14 +534,14 @@
             font-size: 0.9rem;
             font-weight: 600;
             margin-bottom: 6px;
-            color: var(--text-main);
+            color: #e2e8f0;
         }
 
         .form-control {
             width: 100%;
             padding: 10px 13px;
-            border: 1.5px solid #d4bea5;
-            background: #fffdf9;
+            border: 1px solid var(--border);
+            background: #0f172a;
             color: var(--text-main);
             border-radius: 10px;
             font-size: 0.95rem;
@@ -539,40 +551,40 @@
         .form-control:focus {
             outline: none;
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(107, 68, 35, 0.14);
+            box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.2);
         }
 
         .btn-submit {
             width: 100%;
             padding: 12px;
-            background: linear-gradient(135deg, #7c4d2b 0%, #563218 100%);
-            color: #fffbf5;
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            color: #ffffff;
             border: none;
             border-radius: 12px;
             font-size: 1rem;
             font-weight: 600;
             cursor: pointer;
             margin-top: 6px;
-            box-shadow: 0 4px 12px rgba(86, 50, 24, 0.25);
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.32);
             transition: transform 0.15s, box-shadow 0.15s;
         }
 
         .btn-submit:hover {
             transform: translateY(-1px);
-            box-shadow: 0 6px 16px rgba(86, 50, 24, 0.35);
+            box-shadow: 0 6px 18px rgba(99, 102, 241, 0.45);
         }
 
         .btn-submit-green {
-            background: linear-gradient(135deg, #4d7c0f 0%, #365314 100%);
-            box-shadow: 0 4px 12px rgba(54, 83, 20, 0.25);
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
         }
 
         .btn-submit-green:hover {
-            box-shadow: 0 6px 16px rgba(54, 83, 20, 0.35);
+            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.42);
         }
 
         .error-msg {
-            color: #b91c1c;
+            color: #fca5a5;
             font-size: 0.85rem;
             margin-top: 5px;
             display: none;
@@ -602,11 +614,12 @@
         }
 
         .history-item {
-            background: #f5ebe0;
+            background: rgba(15, 23, 42, 0.72);
             padding: 11px 14px;
             border-radius: 10px;
-            border-left: 3.5px solid var(--primary);
+            border-left: 3px solid var(--primary);
             font-size: 0.88rem;
+            color: #e2e8f0;
         }
 
         .history-meta {
@@ -619,7 +632,7 @@
 
         .history-page {
             font-weight: 700;
-            color: var(--primary);
+            color: #a5b4fc;
         }
 
         .empty-state {
@@ -717,7 +730,7 @@
 <div id="registerModal" class="modal-overlay">
     <div class="modal-box">
         <div class="modal-header">
-            <h2 style="font-size: 1.25rem; color: var(--primary);">✨ 建立讀書會成員帳號</h2>
+            <h2 style="font-size: 1.25rem; color: #c7d2fe;">✨ 建立讀書會成員帳號</h2>
             <button id="closeRegisterModal" class="close-btn">&times;</button>
         </div>
         <form id="registerForm">
@@ -752,7 +765,7 @@
 <div id="detailModal" class="modal-overlay">
     <div class="modal-box">
         <div class="modal-header">
-            <h2 id="modalName" style="font-size: 1.25rem; color: var(--primary);">成員名稱</h2>
+            <h2 id="modalName" style="font-size: 1.25rem; color: #c7d2fe;">成員名稱</h2>
             <button id="closeDetailModal" class="close-btn">&times;</button>
         </div>
         <div id="modalContent"></div>
@@ -866,7 +879,7 @@
                 label: '已完讀',
                 className: 'badge-done',
                 type: 'done',
-                gradient: 'linear-gradient(90deg, #3f6212, #65a30d)'
+                gradient: 'linear-gradient(90deg, #10b981, #6ee7b7)'
             };
         }
         if (percent >= 50) {
@@ -874,14 +887,14 @@
                 label: '進度領先',
                 className: 'badge-good',
                 type: 'good',
-                gradient: 'linear-gradient(90deg, #b45309, #f59e0b)'
+                gradient: 'linear-gradient(90deg, #6366f1, #a5b4fc)'
             };
         }
         return {
             label: '穩步閱讀',
             className: 'badge-behind',
             type: 'behind',
-            gradient: 'linear-gradient(90deg, #8c5832, #b88256)'
+            gradient: 'linear-gradient(90deg, #d97706, #fcd34d)'
         };
     }
 
@@ -955,7 +968,7 @@
                         <div class="card-top">
                             <div class="avatar ${avatarColorClass} ${ringClass}">${firstChar}</div>
                             <div class="info">
-                                <h3>${safeName} <small style="color:#8c735b; font-weight:normal;">(${escapeHTML(member.group)})</small></h3>
+                                <h3>${safeName} <small style="color:#94a3b8; font-weight:normal;">(${escapeHTML(member.group)})</small></h3>
                                 <span class="badge ${status.className}">${status.label}</span>
                             </div>
                         </div>
@@ -1114,7 +1127,7 @@
         document.getElementById('modalContent').innerHTML = `
             <div class="detail-row">
                 <span class="detail-label">目前閱讀進度</span>
-                <div>第 <strong>${member.currentPage}</strong> 頁 / 共 ${member.totalPage} 頁（完成率 <strong>${percent}%</strong>）</div>
+                <div>第 <strong style="color:#fff;">${member.currentPage}</strong> 頁 / 共 ${member.totalPage} 頁（完成率 <strong style="color:#a5b4fc;">${percent}%</strong>）</div>
             </div>
             <div class="detail-row">
                 <span class="detail-label">歷史進度紀錄（共 ${member.history.length} 筆）</span>
